@@ -51,7 +51,7 @@
     var go = el("a", "Découvrir", "b");
     go.href = url; go.target = "_blank"; go.rel = "noopener sponsored";
     go.addEventListener("click", function () {
-      rpc("record_event", { kind: "click", host: HOST, promoted: p.id });
+      rpc("record_event", { kind: "click", token: p.token });
     });
 
     card.appendChild(info); card.appendChild(go);
@@ -60,7 +60,7 @@
     var counted = false;
     function impression() {
       if (counted) return; counted = true;
-      rpc("record_event", { kind: "impression", host: HOST, promoted: p.id });
+      rpc("record_event", { kind: "impression", token: p.token });
     }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (en) {

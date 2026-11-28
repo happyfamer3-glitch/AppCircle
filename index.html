@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--ink:#14231f;--muted:#5b6b66;--line:#cfd9d3;--card:#fff;--main:#0f6b5c;--gold:#f0a81a;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1815;--ink:#e9f1ed;--muted:#9bb0a8;--line:#2a3b35;--card:#16241f;--main:#3cc5aa;--gold:#f0a81a;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 60px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0}
+h1{font-size:30px}h2{font-size:20px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border:5px solid var(--main);border-radius:50%;border-right-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button{font:inherit;font-weight:600;padding:12px 16px;border:0;border-radius:10px;background:var(--main);color:#fff;cursor:pointer;margin-top:14px}
+@media(prefers-color-scheme:dark){button{color:#07130f}}
+button.alt{background:transparent;color:var(--main);border:1px solid var(--main);margin-left:8px}
+button.small{padding:7px 12px;margin:0;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ring{width:150px;height:150px;border-radius:50%;border:10px solid var(--gold);border-left-color:var(--main);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:6px auto 4px}
+.ring b{font:700 44px/1 "Bricolage Grotesque",system-ui,sans-serif}
+.ring span{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:14px}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:13px;color:var(--muted)}
+.app{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.app small{color:var(--muted);display:block}
+.msg{min-height:22px;font-size:14px;margin:10px 0 0}
+.msg.err{color:var(--err)}
+.partner{border:2px dashed var(--main);border-radius:12px;padding:14px;margin-top:12px}
+.empty{color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="logo"><i aria-hidden="true"></i><h1>AppCircle</h1></div>
+  <button class="small alt" id="logout" hidden>Se déconnecter</button>
+</div>
+
+<section id="auth" class="card">
+  <h2>Connecte-toi pour échanger de la visibilité</h2>
+  <label for="name">Nom (pour créer un compte)</label>
+  <input id="name" autocomplete="name">
+  <label for="email">E-mail</label>
+  <input id="email" type="email" autocomplete="email">
+  <label for="pw">Mot de passe (6 caractères minimum)</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <div class="row">
+    <button id="login">Se connecter</button>
+    <button id="signup" class="alt">Créer un compte</button>
+  </div>
+  <p class="msg" id="amsg" role="status"></p>
+</section>
+
+<div id="dash" hidden>
+  <section class="card">
+    <p style="margin:0;color:var(--muted)" id="who"></p>
+    <div class="ring"><b id="credits">0</b><span>crédits</span></div>
+    <div class="stats">
+      <div><b id="s1">0</b><span>affichages chez toi</span></div>
+      <div><b id="s2">0</b><span>affichages reçus</span></div>
+      <div><b id="s3">0</b><span>clics reçus</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Ajouter une application</h2>
+    <label for="an">Nom de l'app</label><input id="an">
+    <label for="ap">Plateforme</label>
+    <select id="ap"><option value="android">Android</option><option value="ios">iOS</option><option value="web">Web</option></select>
+    <label for="ac">Catégorie</label>
+    <select id="ac"><option>Jeux</option><option>Finance</option><option>Éducation</option><option>Santé</option><option>Shopping</option><option>Transport</option><option>Réseaux sociaux</option><option>Utilitaires</option><option>Autre</option></select>
+    <label for="at">Pays visé (facultatif)</label><input id="at" placeholder="Ex. Nigeria">
+    <label for="au">Lien de l'app (Play Store, App Store ou site)</label><input id="au" type="url" placeholder="https://">
+    <label for="ag">Slogan (une phrase)</label><input id="ag" maxlength="80">
+    <button id="addapp">Ajouter l'app</button>
+    <p class="msg" id="mmsg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Mes applications</h2>
+    <div id="apps"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tester l'échange</h2>
+    <p class="empty" style="margin-top:0">Choisis une de tes apps : AppCircle affiche une app partenaire dans sa place, comme le fera le SDK.</p>
+    <label for="host">App qui affiche</label>
+    <select id="host"></select>
+    <button id="demo">Afficher un partenaire</button>
+    <div id="slot"></div>
+  </section>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://vmmogjypzhmcjkvtpgdt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ldLKrhekOWeAbzTgh6-7xQ_OZH-lK4S";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let myApps = [];
+
+function say(id, text, bad){ const e=$(id); e.textContent=text; e.className="msg"+(bad?" err":""); }
+function el(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e; }
+function safeUrl(u){ try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:null; }catch(e){ return null; } }
+
+async function refresh(){
+  const { data:{ session } } = await sb.auth.getSession();
+  $("auth").hidden = !!session; $("dash").hidden = !session; $("logout").hidden = !session;
+  if(!session) return;
+  const { data:p } = await sb.from("profiles").select("*").maybeSingle();
+  $("who").textContent = "Connecté : " + (p && p.display_name ? p.display_name : session.user.email);
+  $("credits").textContent = p ? p.credits : 0;
+  const r = await sb.from("apps").select("*").eq("owner_id", session.user.id).order("created_at",{ascending:false});
+  myApps = r.data || [];
+  renderApps();
+  const ev = (await sb.from("events").select("type,host_app_id,promoted_app_id")).data || [];
+  const ids = new Set(myApps.map(a=>a.id));
+  $("s1").textContent = ev.filter(e=>e.type==="impression" && ids.has(e.host_app_id)).length;
+  $("s2").textContent = ev.filter(e=>e.type==="impression" && ids.has(e.promoted_app_id)).length;
+  $("s3").textContent = ev.filter(e=>e.type==="click" && ids.has(e.promoted_app_id)).length;
+}
+
+function renderApps(){
+  const box = $("apps"); box.replaceChildren();
+  const host = $("host"); host.replaceChildren();
+  if(!myApps.length){ box.appendChild(el("p","Aucune app pour l'instant. Ajoute la première ci-dessus.","empty")); return; }
+  myApps.forEach(a=>{
+    const row = el("div",undefined,"app");
+    const info = el("div"); info.appendChild(el("strong",a.name));
+    info.appendChild(el("small", a.platform+" · "+a.category+(a.target_country?" · "+a.target_country:"")));
+    const del = el("button","Supprimer","small alt");
+    del.onclick = async()=>{ if(confirm("Supprimer "+a.name+" ?")){ await sb.from("apps").delete().eq("id",a.id); refresh(); } };
+    row.append(info, del); box.appendChild(row);
+    const o = el("option",a.name); o.value=a.id; host.appendChild(o);
+  });
+}
+
+$("signup").onclick = async()=>{
+  const { data, error } = await sb.auth.signUp({ email:$("email").value.trim(), password:$("pw").value, options:{ data:{ name:$("name").value.trim() } } });
+  if(error) return say("amsg", error.message, true);
+  if(data.session) refresh(); else say("amsg","Compte créé. Vérifie ta boîte mail pour confirmer, puis connecte-toi.");
+};
+$("login").onclick = async()=>{
+  const { error } = await sb.auth.signInWithPassword({ email:$("email").value.trim(), password:$("pw").value });
+  if(error) return say("amsg", error.message, true);
+  say("amsg",""); refresh();
+};
+$("logout").onclick = async()=>{ await sb.auth.signOut(); refresh(); };
+
+$("addapp").onclick = async()=>{
+  const { data:{ session } } = await sb.auth.getSession();
+  const url = safeUrl($("au").value.trim());
+  if(!$("an").value.trim()) return say("mmsg","Indique le nom de l'app.",true);
+  if(!url) return say("mmsg","Le lien doit commencer par https://",true);
+  const { error } = await sb.from("apps").insert({
+    owner_id:session.user.id, name:$("an").value.trim(), platform:$("ap").value, category:$("ac").value,
+    target_country:$("at").value.trim()||null, store_url:url, tagline:$("ag").value.trim()||null });
+  if(error) return say("mmsg", error.message, true);
+  ["an","at","au","ag"].forEach(i=>$(i).value=""); say("mmsg","App ajoutée."); refresh();
+};
+
+$("demo").onclick = async()=>{
+  const slot = $("slot"); slot.replaceChildren();
+  const hostId = $("host").value;
+  if(!hostId){ slot.appendChild(el("p","Ajoute d'abord une app.","empty")); return; }
+  const { data, error } = await sb.rpc("get_partner_app",{ host:hostId });
+  if(error) { slot.appendChild(el("p",error.message,"empty")); return; }
+  const p = data && data[0];
+  if(!p){ slot.appendChild(el("p","Aucune app partenaire disponible pour l'instant. Il faut au moins un autre développeur inscrit.","empty")); return; }
+  const card = el("div",undefined,"partner");
+  card.appendChild(el("strong",p.name));
+  if(p.tagline) card.appendChild(el("p",p.tagline));
+  const go = el("button","Découvrir");
+  go.onclick = async()=>{ await sb.rpc("record_event",{ kind:"click", host:hostId, promoted:p.id }); const u=safeUrl(p.store_url); if(u) window.open(u,"_blank","noopener"); refresh(); };
+  card.appendChild(go); slot.appendChild(card);
+  await sb.rpc("record_event",{ kind:"impression", host:hostId, promoted:p.id });
+  refresh();
+};
+
+sb.auth.onAuthStateChange(()=>refresh());
+refresh();
+</script>
+</body>
+  </html>

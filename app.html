@@ -145,7 +145,7 @@ function renderApps(){
     const del = el("button","Supprimer","small alt");
     del.onclick = async()=>{ if(confirm("Supprimer "+a.name+" ?")){ await sb.from("apps").delete().eq("id",a.id); refresh(); } };
     const code = el("button","Code","small alt");
-code.onclick = ()=> prompt("Copie ce code et colle-le dans ton site :", '<script src="https://happyfamer3-glitch.github.io/AppCircle/widget.js" data-app="'+a.id+'" async><\/script>');
+code.onclick = ()=> prompt("Copie ce code et colle-le dans ton site :", '<scr'+'ipt src="https://happyfamer3-glitch.github.io/AppCircle/widget.js" data-app="'+a.id+'" async></scr'+'ipt>');
 const btns = el("div",undefined,"row"); btns.append(code, del);
 row.append(info, btns); box.appendChild(row);
     const o = el("option",a.name); o.value=a.id; host.appendChild(o);

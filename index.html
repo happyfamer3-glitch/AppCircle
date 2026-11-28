@@ -191,7 +191,7 @@ $("demo").onclick = async()=>{
   refresh();
 };
 
-sb.auth.onAuthStateChange(()=>refresh());
+sb.auth.onAuthStateChange(()=>{ setTimeout(refresh, 0); });
 refresh();
 </script>
 </body>

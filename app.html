@@ -187,9 +187,9 @@ $("demo").onclick = async()=>{
   card.appendChild(el("strong",p.name));
   if(p.tagline) card.appendChild(el("p",p.tagline));
   const go = el("button","Découvrir");
-  go.onclick = async()=>{ await sb.rpc("record_event",{ kind:"click", host:hostId, promoted:p.id }); const u=safeUrl(p.store_url); if(u) window.open(u,"_blank","noopener"); refresh(); };
+  go.onclick = async()=>{ await sb.rpc("record_event",{ kind:"click", token:p.token });
   card.appendChild(go); slot.appendChild(card);
-  await sb.rpc("record_event",{ kind:"impression", host:hostId, promoted:p.id });
+  await sb.rpc("record_event",{ kind:"impression", token:p.token });
   refresh();
 };
 

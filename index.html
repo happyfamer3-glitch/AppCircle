@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppCircle : fais connaître ton app sans budget pub</title>
+<meta name="description" content="Le réseau d’échange de visibilité pour les développeurs d’applications en Afrique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--ink:#14231f;--muted:#5b6b66;--line:#cfd9d3;--card:#fff;--main:#0f6b5c;--gold:#f0a81a;--btn:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1815;--ink:#e9f1ed;--muted:#9bb0a8;--line:#2a3b35;--card:#16241f;--main:#3cc5aa;--btn:#07130f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 50px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Bricolage Grotesque",system-ui,sans-serif}
+.logo i{width:26px;height:26px;border:5px solid var(--main);border-radius:50%;border-right-color:var(--gold)}
+.hero{padding:44px 0 28px}
+.hero h1{font-size:40px}
+.hero p{color:var(--muted);font-size:19px;margin:16px 0 24px}
+.btn{display:inline-block;background:var(--main);color:var(--btn);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px}
+.btn.alt{background:transparent;color:var(--main);border:1.5px solid var(--main);margin-left:8px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:27px;margin:44px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{margin:0;color:var(--muted)}
+.step{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#14231f;font:700 18px/36px "Bricolage Grotesque",system-ui,sans-serif;text-align:center}
+.soon{font-size:12px;font-weight:700;background:var(--gold);color:#14231f;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;margin:0 0 8px}
+.cta{text-align:center;margin-top:48px;padding:30px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.cta p{color:var(--muted);margin:10px 0 20px}
+footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><i aria-hidden="true"></i>AppCircle</div>
+
+<section class="hero">
+  <h1>Fais connaître ton app sans budget pub.</h1>
+  <p>AppCircle est un réseau où les développeurs africains s’échangent de la visibilité : tu affiches l’app d’un autre développeur, un autre affiche la tienne.</p>
+  <a class="btn" href="app.html">Créer mon compte gratuit</a>
+  <a class="btn alt" href="#comment">Comment ça marche</a>
+</section>
+
+<h2 id="comment">Comment ça marche</h2>
+<div class="card step"><div class="n">1</div><div><h3>Ajoute ton app</h3><p>Crée un compte gratuit et indique le nom, la catégorie et le lien de ton application.</p></div></div>
+<div class="card step"><div class="n">2</div><div><h3>Colle une ligne de code</h3><p>Le widget AppCircle s’affiche dans ton site ou ton app web et montre l’app d’un partenaire.</p></div></div>
+<div class="card step"><div class="n">3</div><div><h3>Gagne des crédits</h3><p>Chaque affichage chez toi te rapporte 1 crédit. Chaque affichage de ton app en coûte 1. Les échanges restent équitables.</p></div></div>
+
+<h2>Pourquoi AppCircle</h2>
+<div class="card"><h3>Gratuit pour démarrer</h3><p>Tu reçois 50 crédits à l’inscription, sans carte bancaire et sans budget publicitaire.</p></div>
+<div class="card"><h3>Équitable par conception</h3><p>Pas de publicités tirées au hasard : ta visibilité est proportionnelle à ce que tu apportes au réseau.</p></div>
+<div class="card"><h3>Pensé pour l’Afrique <span class="soon">bientôt</span></h3><p>Ciblage par pays et par catégorie, pour rapprocher des apps vraiment complémentaires.</p></div>
+
+<h2>Intégration en une ligne</h2>
+<pre>&lt;script src="https://happyfamer3-glitch.github.io/AppCircle/widget.js"
+  data-app="IDENTIFIANT_DE_TON_APP" async&gt;&lt;/script&gt;</pre>
+<p style="color:var(--muted);margin:0">Tu trouves ton code prêt à copier dans ton tableau de bord.</p>
+
+<section class="cta">
+  <h2 style="margin:0">Rejoins les premiers développeurs</h2>
+  <p>AppCircle est en version bêta. Les premiers inscrits façonnent le réseau.</p>
+  <a class="btn" href="app.html">Créer mon compte</a>
+</section>
+
+<footer>AppCircle · version bêta</footer>
+</main>
+</body>
+</html>

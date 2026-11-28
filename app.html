@@ -144,11 +144,13 @@ function renderApps(){
     info.appendChild(el("small", a.platform+" · "+a.category+(a.target_country?" · "+a.target_country:"")));
     const del = el("button","Supprimer","small alt");
     del.onclick = async()=>{ if(confirm("Supprimer "+a.name+" ?")){ await sb.from("apps").delete().eq("id",a.id); refresh(); } };
-    row.append(info, del); box.appendChild(row);
+    const code = el("button","Code","small alt");
+code.onclick = ()=> prompt("Copie ce code et colle-le dans ton site :", '<script src="https://happyfamer3-glitch.github.io/AppCircle/widget.js" data-app="'+a.id+'" async><\/script>');
+const btns = el("div",undefined,"row"); btns.append(code, del);
+row.append(info, btns); box.appendChild(row);
     const o = el("option",a.name); o.value=a.id; host.appendChild(o);
   });
-}
-
+  }
 $("signup").onclick = async()=>{
   const { data, error } = await sb.auth.signUp({ email:$("email").value.trim(), password:$("pw").value, options:{ data:{ name:$("name").value.trim() } } });
   if(error) return say("amsg", error.message, true);
